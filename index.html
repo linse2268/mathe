@@ -2,15 +2,17 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Mathekern</title>
+<!-- KaTeX für schöne Mathedarstellung -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Nunito+Sans:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   --accent: #E8601A;
   --accent-soft: rgba(232,96,26,0.12);
-  --accent-softer: rgba(232,96,26,0.06);
   --bg: #131317;
   --bg2: #1c1c22;
   --bg3: #242430;
@@ -23,13 +25,11 @@
   --wrong: #e05c6e;
   --wrong-soft: rgba(224,92,110,0.12);
   --border: rgba(255,255,255,0.06);
-  --border-soft: rgba(255,255,255,0.04);
-  --shadow: 0 4px 32px rgba(0,0,0,0.4);
   --shadow-sm: 0 2px 12px rgba(0,0,0,0.25);
   --r: 18px;
   --r-sm: 12px;
   --r-xs: 8px;
-  --font: 'Nunito', 'Nunito Sans', system-ui, sans-serif;
+  --font: 'Nunito', system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +43,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Soft ambient glow in the back */
 body::before {
   content: '';
   position: fixed;
@@ -51,31 +50,23 @@ body::before {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(232,96,26,0.04) 0%, transparent 70%);
   top: -200px; right: -200px;
-  pointer-events: none;
-  z-index: 0;
+  pointer-events: none; z-index: 0;
 }
-body::after {
-  content: '';
-  position: fixed;
-  width: 400px; height: 400px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(100,100,200,0.04) 0%, transparent 70%);
-  bottom: -100px; left: -100px;
-  pointer-events: none;
-  z-index: 0;
-}
+
+/* KaTeX overrides for dark theme */
+.katex { color: var(--text) !important; }
+.katex-display { margin: 0 !important; }
+.katex-display > .katex { font-size: 2.6rem !important; }
+.katex-inline { font-size: 1.8rem !important; }
+.katex-sm .katex { font-size: 1.9rem !important; }
 
 /* ── SCREENS ── */
 .screen {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
   padding: 20px 20px 32px;
-  z-index: 10;
-  opacity: 0;
+  z-index: 10; opacity: 0;
   transform: translateY(20px) scale(0.99);
   pointer-events: none;
   transition: opacity 0.4s cubic-bezier(.4,0,.2,1), transform 0.4s cubic-bezier(.4,0,.2,1);
@@ -87,34 +78,21 @@ body::after {
 /* ── MENU ── */
 #screen-menu {
   justify-content: flex-start;
-  padding-top: 40px;
-  padding-bottom: 40px;
-  gap: 12px;
+  padding-top: 40px; padding-bottom: 40px; gap: 12px;
 }
 
 .logo-block {
-  text-align: center;
-  margin-bottom: 12px;
+  text-align: center; margin-bottom: 12px;
   animation: riseIn 0.6s cubic-bezier(.4,0,.2,1) both;
 }
 .logo-block h1 {
   font-size: clamp(2.2rem, 8vw, 3.6rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  line-height: 1;
+  font-weight: 800; letter-spacing: -0.02em; color: var(--text); line-height: 1;
 }
-.logo-block h1 em {
-  font-style: normal;
-  color: var(--accent);
-}
+.logo-block h1 em { font-style: normal; color: var(--accent); }
 .logo-block p {
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-  margin-top: 8px;
-  text-transform: uppercase;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+  color: var(--text-muted); margin-top: 8px; text-transform: uppercase;
 }
 
 @keyframes riseIn {
@@ -127,205 +105,121 @@ body::after {
 }
 
 .menu-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  padding: 22px 24px;
-  width: 100%;
-  max-width: 520px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 22px 24px;
+  width: 100%; max-width: 520px;
   animation: fadeUp 0.5s cubic-bezier(.4,0,.2,1) both;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.25s, box-shadow 0.25s;
+  transition: border-color 0.25s;
 }
-.menu-card:hover {
-  border-color: rgba(255,255,255,0.1);
-  box-shadow: 0 6px 28px rgba(0,0,0,0.35);
-}
+.menu-card:hover { border-color: rgba(255,255,255,0.1); }
 .menu-card:nth-child(2) { animation-delay: 0.08s; }
 .menu-card:nth-child(3) { animation-delay: 0.16s; }
 .menu-card:nth-child(4) { animation-delay: 0.24s; }
 
 .section-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  margin-bottom: 12px;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
+  color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px;
 }
-
-.btn-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
+.btn-group { display: flex; flex-wrap: wrap; gap: 7px; }
 
 .btn-choice {
-  font-family: var(--font);
-  font-size: 0.82rem;
-  font-weight: 600;
-  background: var(--bg3);
-  border: 1.5px solid var(--border);
-  color: var(--text-dim);
-  padding: 8px 15px;
-  cursor: pointer;
-  border-radius: 50px;
-  transition: all 0.2s ease;
+  font-family: var(--font); font-size: 0.82rem; font-weight: 600;
+  background: var(--bg3); border: 1.5px solid var(--border);
+  color: var(--text-dim); padding: 8px 15px;
+  cursor: pointer; border-radius: 50px; transition: all 0.2s ease;
 }
-.btn-choice:hover {
-  border-color: rgba(255,255,255,0.15);
-  color: var(--text);
-  background: var(--bg4);
-}
-.btn-choice.selected {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent);
-}
+.btn-choice:hover { border-color: rgba(255,255,255,0.15); color: var(--text); background: var(--bg4); }
+.btn-choice.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
 .rounds-input {
-  background: var(--bg3);
-  border: 1.5px solid var(--border);
-  color: var(--text);
-  font-family: var(--font);
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 50px;
-  width: 82px;
-  outline: none;
-  transition: border-color 0.2s;
+  font-family: var(--font); font-size: 0.85rem; font-weight: 600;
+  background: var(--bg3); border: 1.5px solid var(--border);
+  color: var(--text); padding: 8px 14px; border-radius: 50px;
+  width: 82px; outline: none; transition: border-color 0.2s;
   -moz-appearance: textfield;
 }
-.rounds-input::-webkit-outer-spin-button,
-.rounds-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.rounds-input::-webkit-inner-spin-button,
+.rounds-input::-webkit-outer-spin-button { -webkit-appearance: none; }
 .rounds-input:focus { border-color: var(--accent); }
 .rounds-input:disabled { opacity: 0.3; }
 
 .start-btn {
-  width: 100%;
-  max-width: 520px;
-  font-family: var(--font);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: 16px 0;
-  border-radius: 50px;
-  cursor: pointer;
-  margin-top: 4px;
+  width: 100%; max-width: 520px;
+  font-family: var(--font); font-size: 1rem; font-weight: 700;
+  background: var(--accent); color: #fff; border: none;
+  padding: 16px 0; border-radius: 50px; cursor: pointer; margin-top: 4px;
   transition: all 0.22s ease;
   animation: fadeUp 0.5s 0.35s cubic-bezier(.4,0,.2,1) both;
   box-shadow: 0 4px 20px rgba(232,96,26,0.25);
 }
-.start-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(232,96,26,0.35);
-  background: #f07030;
-}
+.start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,96,26,0.35); background: #f07030; }
 .start-btn:active { transform: scale(0.98); }
 
-/* ── EXERCISE SCREEN ── */
+/* ── EXERCISE HEADER ── */
 #screen-exercise { gap: 0; justify-content: center; }
 
 .exercise-header {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
   padding: 12px 20px;
-  background: rgba(19,19,23,0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-soft);
-  z-index: 100;
+  background: rgba(19,19,23,0.9); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.04); z-index: 100;
 }
 .ex-left { display: flex; align-items: center; gap: 10px; }
-.ex-counter {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  min-width: 48px;
-}
-.ex-progress-track {
-  width: 100px;
-  height: 4px;
-  background: var(--bg4);
-  border-radius: 4px;
-  overflow: hidden;
-}
-.ex-progress-fill {
-  height: 100%;
-  background: var(--accent);
-  border-radius: 4px;
-  transition: width 0.4s ease;
-}
-.ex-timer {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-dim);
-  font-variant-numeric: tabular-nums;
-}
+.ex-counter { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); min-width: 48px; }
+.ex-progress-track { width: 100px; height: 4px; background: var(--bg4); border-radius: 4px; overflow: hidden; }
+.ex-progress-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.4s ease; }
+.ex-timer { font-size: 0.82rem; font-weight: 700; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .stop-btn {
-  font-family: var(--font);
-  font-size: 0.75rem;
-  font-weight: 700;
-  background: var(--bg3);
-  border: 1.5px solid var(--border);
-  color: var(--text-muted);
-  padding: 6px 14px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.2s;
+  font-family: var(--font); font-size: 0.75rem; font-weight: 700;
+  background: var(--bg3); border: 1.5px solid var(--border);
+  color: var(--text-muted); padding: 6px 14px; border-radius: 50px; cursor: pointer; transition: all 0.2s;
 }
 .stop-btn:hover { border-color: var(--wrong); color: var(--wrong); background: var(--wrong-soft); }
 
+/* ── EXERCISE BODY ── */
 .exercise-body {
-  width: 100%;
-  max-width: 580px;
-  padding-top: 72px;
-  padding-bottom: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
+  width: 100%; max-width: 560px;
+  padding: 72px 0 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
 }
 
 .exercise-type-tag {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  align-self: flex-start;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+  color: var(--text-muted); text-transform: uppercase; align-self: flex-start;
 }
 
 .task-card {
-  width: 100%;
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  padding: 32px 32px 28px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.3s, box-shadow 0.3s;
-  position: relative;
+  width: 100%; background: var(--bg2);
+  border: 1px solid var(--border); border-radius: var(--r);
+  padding: 28px 28px 24px; box-shadow: var(--shadow-sm);
+  transition: border-color 0.3s, box-shadow 0.3s; position: relative;
+  min-height: 110px; display: flex; align-items: center; justify-content: center;
 }
+.task-diff-badge {
+  position: absolute; top: 12px; right: 14px;
+  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em;
+  color: var(--text-muted); text-transform: uppercase;
+  background: var(--bg3); padding: 3px 10px; border-radius: 50px;
+}
+.task-question {
+  text-align: center; width: 100%;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 4px;
+}
+
 .task-card.correct-flash {
-  border-color: var(--correct);
-  box-shadow: 0 0 0 4px var(--correct-soft);
+  border-color: var(--correct); box-shadow: 0 0 0 4px var(--correct-soft);
   animation: bounceCorrect 0.4s ease;
 }
 .task-card.wrong-flash {
-  border-color: var(--wrong);
-  box-shadow: 0 0 0 4px var(--wrong-soft);
+  border-color: var(--wrong); box-shadow: 0 0 0 4px var(--wrong-soft);
   animation: shakeWrong 0.45s ease;
 }
 @keyframes bounceCorrect {
-  0%   { transform: scale(1); }
-  40%  { transform: scale(1.015); }
-  100% { transform: scale(1); }
+  0%,100% { transform: scale(1); }
+  40%     { transform: scale(1.015); }
 }
 @keyframes shakeWrong {
   0%,100% { transform: translateX(0); }
@@ -335,292 +229,154 @@ body::after {
   80%     { transform: translateX(4px); }
 }
 
-.task-diff-badge {
-  position: absolute;
-  top: 14px; right: 16px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  background: var(--bg3);
-  padding: 3px 10px;
-  border-radius: 50px;
-}
-
-.task-question {
-  font-size: clamp(1.9rem, 6.5vw, 3.2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: var(--text);
-  text-align: center;
-  word-break: break-word;
-}
-
+/* ── ANSWER AREA ── */
 .answer-area {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
 .answer-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
 }
-.answer-input {
-  font-family: var(--font);
-  font-size: 1.6rem;
-  font-weight: 700;
-  background: var(--bg2);
-  border: 2px solid var(--border);
-  color: var(--text);
-  text-align: center;
-  padding: 12px 16px;
-  border-radius: var(--r-sm);
-  outline: none;
-  width: 130px;
+
+/* Hidden real input (still used for value storage) */
+.real-input {
+  position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px;
+}
+
+/* Display box that shows the typed value */
+.display-box {
+  font-family: var(--font); font-size: 2rem; font-weight: 700;
+  background: var(--bg2); border: 2px solid var(--border);
+  color: var(--text); text-align: center;
+  padding: 10px 18px; border-radius: var(--r-sm);
+  min-width: 120px; min-height: 58px;
+  display: flex; align-items: center; justify-content: center;
   transition: border-color 0.2s, box-shadow 0.2s;
-  -moz-appearance: textfield;
+  position: relative; cursor: default; user-select: none;
 }
-.answer-input::-webkit-outer-spin-button,
-.answer-input::-webkit-inner-spin-button { -webkit-appearance: none; }
-.answer-input:focus {
+.display-box.active-field {
   border-color: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
-.answer-input.correct { border-color: var(--correct); background: var(--correct-soft); }
-.answer-input.wrong   { border-color: var(--wrong);   background: var(--wrong-soft); }
+.display-box.correct { border-color: var(--correct); background: var(--correct-soft); }
+.display-box.wrong   { border-color: var(--wrong);   background: var(--wrong-soft); }
+.display-box .cursor {
+  display: inline-block; width: 2px; height: 1.2em;
+  background: var(--accent); margin-left: 2px; vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
-.fraction-sep {
-  font-size: 1.5rem;
-  font-weight: 300;
-  color: var(--text-muted);
-}
+.fraction-sep { font-size: 1.5rem; font-weight: 300; color: var(--text-muted); }
+.x-label { font-size: 1.1rem; font-weight: 600; color: var(--text-muted); }
 
-.submit-btn {
-  font-family: var(--font);
-  font-size: 0.95rem;
-  font-weight: 700;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: 13px 44px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.2s;
-  box-shadow: 0 4px 16px rgba(232,96,26,0.2);
-  min-width: 160px;
+/* ── NUMPAD ── */
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  width: 100%; max-width: 320px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
 }
-.submit-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(232,96,26,0.3);
-  background: #f07030;
+.np-key {
+  font-family: var(--font); font-size: 1.1rem; font-weight: 700;
+  background: var(--bg3); border: 1.5px solid var(--border);
+  color: var(--text); padding: 0; height: 52px;
+  border-radius: var(--r-sm); cursor: pointer;
+  transition: all 0.12s ease;
+  display: flex; align-items: center; justify-content: center;
+  -webkit-tap-highlight-color: transparent; user-select: none;
 }
-.submit-btn:active { transform: scale(0.97); }
-.submit-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
-
-.next-btn {
-  font-family: var(--font);
-  font-size: 0.95rem;
-  font-weight: 700;
-  background: var(--bg3);
-  color: var(--text-dim);
-  border: 1.5px solid var(--border);
-  padding: 13px 44px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.2s;
-  min-width: 160px;
-}
-.next-btn:hover {
-  background: var(--bg4);
-  border-color: rgba(255,255,255,0.15);
-  color: var(--text);
-  transform: translateY(-2px);
-}
-.next-btn:active { transform: scale(0.97); }
-
-.feedback-pill {
+.np-key:hover { background: var(--bg4); border-color: rgba(255,255,255,0.14); }
+.np-key:active { transform: scale(0.92); background: var(--bg4); }
+.np-key.np-zero { grid-column: span 2; }
+.np-key.np-del { background: var(--bg3); color: var(--text-dim); font-size: 1.3rem; }
+.np-key.np-del:hover { color: var(--wrong); border-color: var(--wrong); }
+.np-key.np-minus { color: var(--text-dim); }
+.np-key.np-enter {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
   font-size: 0.85rem;
-  font-weight: 700;
-  padding: 7px 18px;
-  border-radius: 50px;
-  min-height: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 160px;
-  transition: all 0.25s;
-  opacity: 0;
+}
+.np-key.np-enter:hover { background: var(--accent); color: #fff; }
+
+/* ── FEEDBACK & BUTTONS ── */
+.feedback-pill {
+  font-size: 0.85rem; font-weight: 700; padding: 7px 18px; border-radius: 50px;
+  min-height: 34px; display: flex; align-items: center; justify-content: center;
+  min-width: 160px; opacity: 0; transition: all 0.25s;
 }
 .feedback-pill.visible { opacity: 1; }
-.feedback-pill.correct {
-  background: var(--correct-soft);
-  color: var(--correct);
+.feedback-pill.correct { background: var(--correct-soft); color: var(--correct); }
+.feedback-pill.wrong   { background: var(--wrong-soft);   color: var(--wrong); }
+
+.submit-btn {
+  font-family: var(--font); font-size: 0.95rem; font-weight: 700;
+  background: var(--accent); color: #fff; border: none;
+  padding: 13px 44px; border-radius: 50px; cursor: pointer;
+  transition: all 0.2s; box-shadow: 0 4px 16px rgba(232,96,26,0.2); min-width: 160px;
 }
-.feedback-pill.wrong {
-  background: var(--wrong-soft);
-  color: var(--wrong);
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(232,96,26,0.3); background: #f07030; }
+.submit-btn:active { transform: scale(0.97); }
+
+.next-btn {
+  font-family: var(--font); font-size: 0.95rem; font-weight: 700;
+  background: var(--bg3); color: var(--text-dim);
+  border: 1.5px solid var(--border); padding: 13px 44px;
+  border-radius: 50px; cursor: pointer; transition: all 0.2s; min-width: 160px;
 }
+.next-btn:hover { background: var(--bg4); border-color: rgba(255,255,255,0.15); color: var(--text); transform: translateY(-2px); }
+.next-btn:active { transform: scale(0.97); }
 
 .streak-row {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+  display: flex; align-items: center; gap: 6px;
 }
-.streak-val {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--accent);
-}
-.streak-dots {
-  display: flex;
-  gap: 4px;
-}
-.streak-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--bg4);
-  transition: background 0.2s;
-}
+.streak-dots { display: flex; gap: 4px; }
+.streak-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bg4); transition: background 0.2s; }
 .streak-dot.on { background: var(--accent); }
 
 .calc-note {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  background: var(--bg3);
-  padding: 10px 18px;
-  border-radius: var(--r-xs);
-  text-align: center;
+  font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+  background: var(--bg3); padding: 10px 18px; border-radius: var(--r-xs); text-align: center;
 }
 
-/* ── RESULT SCREEN ── */
-#screen-result {
-  gap: 20px;
-  padding: 40px 20px 48px;
-  justify-content: flex-start;
-  padding-top: 52px;
-}
+/* ── RESULT ── */
+#screen-result { gap: 20px; padding: 40px 20px 48px; justify-content: flex-start; padding-top: 52px; }
 
-.result-header {
-  text-align: center;
-  animation: riseIn 0.5s ease both;
-}
-.result-header h2 {
-  font-size: clamp(1.9rem, 7vw, 3rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-.result-header p {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-  margin-top: 6px;
-  text-transform: uppercase;
-}
+.result-header { text-align: center; animation: riseIn 0.5s ease both; }
+.result-header h2 { font-size: clamp(1.9rem, 7vw, 3rem); font-weight: 800; letter-spacing: -0.02em; }
+.result-header p { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 6px; text-transform: uppercase; }
 
-.donut-wrap {
-  animation: fadeUp 0.5s 0.1s ease both;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
+.donut-wrap { animation: fadeUp 0.5s 0.1s ease both; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .donut-wrap canvas { max-width: 180px; }
-.donut-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-.donut-label span {
-  color: var(--text);
-  font-size: 1.05rem;
-  font-weight: 800;
-}
+.donut-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+.donut-label span { color: var(--text); font-size: 1.05rem; font-weight: 800; }
 
-.result-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  width: 100%;
-  max-width: 480px;
-  animation: fadeUp 0.5s 0.18s ease both;
-}
-
-.result-stat {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  padding: 18px 16px;
-  text-align: center;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-.result-stat.pop {
-  animation: statPop 0.35s cubic-bezier(.4,0,.2,1) both;
-}
-@keyframes statPop {
-  from { transform: scale(0.92); opacity: 0; }
-  to   { transform: scale(1); opacity: 1; }
-}
-.stat-val {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--text);
-  display: block;
-  letter-spacing: -0.02em;
-}
-.stat-lbl {
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  margin-top: 2px;
-  display: block;
-}
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 480px; animation: fadeUp 0.5s 0.18s ease both; }
+.result-stat { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 18px 16px; text-align: center; box-shadow: var(--shadow-sm); }
+.result-stat.pop { animation: statPop 0.35s cubic-bezier(.4,0,.2,1) both; }
+@keyframes statPop { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.stat-val { font-size: 2rem; font-weight: 800; color: var(--text); display: block; letter-spacing: -0.02em; }
+.stat-lbl { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; display: block; }
 
 .back-btn {
-  width: 100%;
-  max-width: 360px;
-  font-family: var(--font);
-  font-size: 0.95rem;
-  font-weight: 700;
-  background: var(--bg2);
-  color: var(--text-dim);
-  border: 1.5px solid var(--border);
-  padding: 15px 0;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  width: 100%; max-width: 360px;
+  font-family: var(--font); font-size: 0.95rem; font-weight: 700;
+  background: var(--bg2); color: var(--text-dim); border: 1.5px solid var(--border);
+  padding: 15px 0; border-radius: 50px; cursor: pointer; transition: all 0.2s ease;
   animation: fadeUp 0.5s 0.32s ease both;
 }
-.back-btn:hover {
-  background: var(--bg3);
-  border-color: rgba(255,255,255,0.15);
-  color: var(--text);
-  transform: translateY(-2px);
-}
+.back-btn:hover { background: var(--bg3); border-color: rgba(255,255,255,0.15); color: var(--text); transform: translateY(-2px); }
 .back-btn:active { transform: scale(0.98); }
 
-/* ── RESPONSIVE ── */
 @media (max-width: 440px) {
-  .task-card { padding: 24px 18px 20px; }
-  .answer-input { width: 108px; font-size: 1.35rem; }
-  .result-stat .stat-val { font-size: 1.6rem; }
-  .exercise-header { padding: 10px 14px; }
-  .ex-progress-track { width: 72px; }
+  .task-card { padding: 22px 16px 18px; }
+  .numpad { max-width: 280px; }
+  .np-key { height: 46px; font-size: 1rem; }
+  .katex-display > .katex { font-size: 2rem !important; }
 }
 </style>
 </head>
@@ -632,7 +388,6 @@ body::after {
     <h1>Mathe<em>kern</em></h1>
     <p>Üben &nbsp;·&nbsp; Denken &nbsp;·&nbsp; Wachsen</p>
   </div>
-
   <div class="menu-card">
     <div class="section-label">Übungstyp</div>
     <div class="btn-group" id="type-group">
@@ -642,7 +397,6 @@ body::after {
       <button class="btn-choice" data-val="integrieren">Integrieren</button>
     </div>
   </div>
-
   <div class="menu-card">
     <div class="section-label">Schwierigkeitsgrad</div>
     <div class="btn-group" id="diff-group">
@@ -652,7 +406,6 @@ body::after {
       <button class="btn-choice" data-val="progressiv">Progressiv ↗</button>
     </div>
   </div>
-
   <div class="menu-card">
     <div class="section-label">Aufgaben</div>
     <div class="btn-group" id="rounds-group">
@@ -664,7 +417,6 @@ body::after {
       <button class="btn-choice" data-val="endless">∞ Endlos</button>
     </div>
   </div>
-
   <button class="start-btn" id="start-btn">Jetzt starten</button>
 </div>
 
@@ -689,38 +441,151 @@ body::after {
     <h2>Auswertung</h2>
     <p id="result-mode-tag">Kopfrechnen · Leicht</p>
   </div>
-
   <div class="donut-wrap" id="donut-wrap">
     <canvas id="donut-canvas" width="180" height="180"></canvas>
     <div class="donut-label"><span id="donut-pct">0</span>% richtig</div>
   </div>
-
   <div class="result-grid">
-    <div class="result-stat">
-      <span class="stat-val" id="res-correct">0</span>
-      <span class="stat-lbl" id="res-correct-lbl">Richtig</span>
-    </div>
-    <div class="result-stat">
-      <span class="stat-val" id="res-wrong">0</span>
-      <span class="stat-lbl">Falsch</span>
-    </div>
-    <div class="result-stat">
-      <span class="stat-val" id="res-time">0:00</span>
-      <span class="stat-lbl">Gesamtzeit</span>
-    </div>
-    <div class="result-stat">
-      <span class="stat-val" id="res-avg">—</span>
-      <span class="stat-lbl">Ø pro Aufgabe</span>
-    </div>
+    <div class="result-stat"><span class="stat-val" id="res-correct">0</span><span class="stat-lbl" id="res-correct-lbl">Richtig</span></div>
+    <div class="result-stat"><span class="stat-val" id="res-wrong">0</span><span class="stat-lbl">Falsch</span></div>
+    <div class="result-stat"><span class="stat-val" id="res-time">0:00</span><span class="stat-lbl">Gesamtzeit</span></div>
+    <div class="result-stat"><span class="stat-val" id="res-avg">—</span><span class="stat-lbl">Ø pro Aufgabe</span></div>
   </div>
-
   <button class="back-btn" id="back-btn">← Neues Spiel</button>
 </div>
 
 <script>
+// Wait for KaTeX to load
+function katexReady(cb) {
+  if (window.katex) { cb(); return; }
+  let t = 0;
+  const iv = setInterval(() => {
+    t++;
+    if (window.katex) { clearInterval(iv); cb(); }
+    if (t > 100) { clearInterval(iv); cb(); } // fallback after 5s
+  }, 50);
+}
+
+// ── KaTeX render helper ──
+function renderMath(latex, el, display=true) {
+  if (!window.katex) { el.textContent = latex; return; }
+  try {
+    katex.render(latex, el, { displayMode: display, throwOnError: false, output: 'html' });
+  } catch(e) { el.textContent = latex; }
+}
+
+// Convert plain math strings to LaTeX
+function toLatex(str) {
+  // Already LaTeX - pass through
+  return str;
+}
+
 // ── STATE ──
 let config = { type:'kopfrechnen', difficulty:'leicht', rounds:10, endless:false };
 let session = {};
+
+// ── NUMPAD STATE ──
+// activeField: 'main' | 'n' | 'd' | 'x1' | 'x2'
+let numpadState = { fields: {}, activeField: null };
+
+function npGet(id) { return numpadState.fields[id] || ''; }
+function npSet(id, val) {
+  numpadState.fields[id] = val;
+  updateDisplayBox(id);
+}
+function npAppend(id, ch) {
+  let v = npGet(id);
+  // Prevent double minus, limit length, handle leading zero
+  if (ch === '-') { v = v.startsWith('-') ? v.slice(1) : '-' + v; npSet(id, v); return; }
+  if (ch === '.' && v.includes('.')) return;
+  if (v === '0' && ch !== '.') { v = ch; } else { v += ch; }
+  if (v.length > 8) return;
+  npSet(id, v);
+}
+function npDelete(id) {
+  let v = npGet(id);
+  v = v.slice(0, -1);
+  npSet(id, v);
+}
+function updateDisplayBox(id) {
+  const box = document.getElementById('db-' + id);
+  if (!box) return;
+  const val = npGet(id);
+  const isActive = numpadState.activeField === id;
+  box.innerHTML = val
+    ? `<span>${val}</span>${isActive ? '<span class="cursor"></span>' : ''}`
+    : `${isActive ? '<span class="cursor"></span>' : '<span style="color:var(--text-muted)">?</span>'}`;
+}
+function setActive(id) {
+  const prev = numpadState.activeField;
+  numpadState.activeField = id;
+  if (prev) { updateDisplayBox(prev); }
+  updateDisplayBox(id);
+}
+
+function buildNumpad(targetIds) {
+  // targetIds: array of field ids to cycle through
+  const keys = [
+    ['7','8','9','⌫'],
+    ['4','5','6','−'],
+    ['1','2','3',''],
+    ['0','0','.',  '✓'],
+  ];
+  // Actually build flat key array
+  const flat = [
+    {l:'7',a:'7'},{l:'8',a:'8'},{l:'9',a:'9'},{l:'⌫',a:'del'},
+    {l:'4',a:'4'},{l:'5',a:'5'},{l:'6',a:'6'},{l:'±',a:'minus'},
+    {l:'1',a:'1'},{l:'2',a:'2'},{l:'3',a:'3'},{l:'',a:''},
+    {l:'0',a:'0',span:2},{l:'.',a:'.'},{l:'✓',a:'enter'},
+  ];
+
+  const div = document.createElement('div');
+  div.className = 'numpad';
+  div.id = 'numpad';
+
+  const keyDefs = [
+    {l:'7',a:'7'},{l:'8',a:'8'},{l:'9',a:'9'},{l:'⌫',a:'del',cls:'np-del'},
+    {l:'4',a:'4'},{l:'5',a:'5'},{l:'6',a:'6'},{l:'±',a:'minus',cls:'np-minus'},
+    {l:'1',a:'1'},{l:'2',a:'2'},{l:'3',a:'3'},{l:'',a:'',cls:'np-empty'},
+    {l:'0',a:'0',cls:'np-zero'},{l:'.',a:'.'},{l:'Prüfen',a:'enter',cls:'np-enter'},
+  ];
+
+  keyDefs.forEach(k => {
+    if (k.a === '') {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'background:transparent;border:none;';
+      empty.className = 'np-key';
+      div.appendChild(empty);
+      return;
+    }
+    const btn = document.createElement('button');
+    btn.className = 'np-key' + (k.cls ? ' '+k.cls : '');
+    btn.textContent = k.l;
+    btn.setAttribute('data-action', k.a);
+    if (k.cls === 'np-zero') btn.style.gridColumn = 'span 2';
+    btn.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      const af = numpadState.activeField || targetIds[0];
+      if (k.a === 'del') { npDelete(af); }
+      else if (k.a === 'minus') { npAppend(af, '-'); }
+      else if (k.a === 'enter') { checkAnswer(); }
+      else { npAppend(af, k.a); }
+    });
+    div.appendChild(btn);
+  });
+
+  return div;
+}
+
+function buildDisplayBox(id, placeholder, width) {
+  const box = document.createElement('div');
+  box.className = 'display-box active-field';
+  box.id = 'db-' + id;
+  if (width) box.style.minWidth = width + 'px';
+  box.innerHTML = `<span class="cursor"></span>`;
+  box.addEventListener('pointerdown', e => { e.preventDefault(); setActive(id); });
+  return box;
+}
 
 // ── SCREEN ──
 function showScreen(id) {
@@ -742,95 +607,105 @@ function initMenu() {
         grp.querySelectorAll('.btn-choice').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
         const val = btn.dataset.val;
-        if (gid === 'type-group') config.type = val;
-        if (gid === 'diff-group') config.difficulty = val;
-        if (gid === 'rounds-group') {
-          const inp = document.getElementById('custom-rounds');
-          if (val === 'endless') { config.endless=true; config.rounds=Infinity; inp.disabled=true; }
-          else if (val === 'custom') { config.endless=false; inp.disabled=false; inp.focus(); }
+        if (gid==='type-group') config.type=val;
+        if (gid==='diff-group') config.difficulty=val;
+        if (gid==='rounds-group') {
+          const inp=document.getElementById('custom-rounds');
+          if (val==='endless') { config.endless=true; config.rounds=Infinity; inp.disabled=true; }
+          else if (val==='custom') { config.endless=false; inp.disabled=false; inp.focus(); }
           else { config.endless=false; config.rounds=parseInt(val); inp.disabled=true; }
         }
       });
     });
   });
   document.getElementById('custom-rounds').addEventListener('input', e => {
-    const v = parseInt(e.target.value); if (v>0) config.rounds=v;
+    const v=parseInt(e.target.value); if(v>0) config.rounds=v;
   });
   document.getElementById('start-btn').addEventListener('click', startSession);
   document.getElementById('stop-btn').addEventListener('click', stopSession);
   document.getElementById('back-btn').addEventListener('click', () => showScreen('screen-menu'));
 }
 
-// ── MATH ──
+// ── MATH GENERATORS ──
 function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
 function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 function gcd(a,b){ a=Math.abs(a);b=Math.abs(b); while(b){[a,b]=[b,a%b];} return a||1; }
 
+// Returns { latex, answer, type }
 function genKopf(diff) {
   const ops = diff==='leicht'?['+','-','×']:diff==='mittel'?['+','-','×','÷','%']:['+','-','×','÷','%','frac'];
   const op = pick(ops);
-  let q,a,type='number';
+  let latex, answer, type='number';
+
   if (op==='+') {
     const [x,y]=diff==='leicht'?[rnd(1,50),rnd(1,50)]:diff==='mittel'?[rnd(20,200),rnd(20,200)]:[rnd(100,999),rnd(100,999)];
-    q=`${x} + ${y}`; a=x+y;
+    latex=`${x} + ${y}`; answer=x+y;
   } else if (op==='-') {
     const [x,y]=diff==='leicht'?[rnd(10,80),rnd(1,50)]:diff==='mittel'?[rnd(50,400),rnd(20,200)]:[rnd(200,900),rnd(100,500)];
-    const hi=Math.max(x,y),lo=Math.min(x,y); q=`${hi} − ${lo}`; a=hi-lo;
+    const hi=Math.max(x,y),lo=Math.min(x,y); latex=`${hi} - ${lo}`; answer=hi-lo;
   } else if (op==='×') {
     const [x,y]=diff==='leicht'?[rnd(2,10),rnd(2,10)]:diff==='mittel'?[rnd(5,20),rnd(5,20)]:[rnd(10,50),rnd(10,50)];
-    q=`${x} × ${y}`; a=x*y;
+    latex=`${x} \\cdot ${y}`; answer=x*y;
   } else if (op==='÷') {
     const d=diff==='leicht'?rnd(2,6):diff==='mittel'?rnd(2,12):rnd(2,20);
     const r=diff==='leicht'?rnd(2,10):rnd(2,25);
-    q=`${d*r} ÷ ${d}`; a=r;
+    latex=`${d*r} \\div ${d}`; answer=r;
   } else if (op==='%') {
     const pcts=[10,20,25,50,5,15,75]; const pct=pick(pcts);
     const base=rnd(2,20)*10;
-    q=`${pct}% von ${base}`; a=base*pct/100;
-  } else {
+    latex=`${pct}\\% \\text{ von } ${base}`; answer=base*pct/100;
+  } else { // frac
     const d1=rnd(2,8),d2=rnd(2,8),n1=rnd(1,d1),n2=rnd(1,d2);
     const nr=n1*d2+n2*d1,dr=d1*d2,g=gcd(nr,dr);
-    q=`${n1}/${d1} + ${n2}/${d2}`; a={n:nr/g,d:dr/g}; type='frac';
+    latex=`\\frac{${n1}}{${d1}} + \\frac{${n2}}{${d2}}`; 
+    answer={n:nr/g,d:dr/g}; type='frac';
   }
-  return {question:q,answer:a,type,op};
+  return {latex, answer, type};
 }
 
 function genGl(diff) {
   if (diff==='leicht'||(diff==='mittel'&&Math.random()<0.5)) {
     const a=rnd(1,diff==='leicht'?6:10), x=rnd(-10,15), b=rnd(-15,15);
-    const c=a*x+b; const bs=b>=0?`+ ${b}`:`− ${Math.abs(b)}`;
-    return {question:`${a}x ${bs} = ${c}`,answer:x,type:'number'};
+    const c=a*x+b;
+    const bs = b>0 ? `+ ${b}` : b<0 ? `- ${Math.abs(b)}` : '';
+    const latex = a===1 ? `x ${bs} = ${c}` : `${a}x ${bs} = ${c}`;
+    return {latex, answer:x, type:'number'};
   } else if (diff==='mittel') {
     const a=rnd(2,8),c2=rnd(1,a-1||1),x=rnd(-8,12),d=rnd(-12,12);
-    const b=(c2-a)*x+d; const bs=b>=0?`+ ${b}`:`− ${Math.abs(b)}`; const ds=d>=0?`+ ${d}`:`− ${Math.abs(d)}`;
-    return {question:`${a}x ${bs} = ${c2}x ${ds}`,answer:x,type:'number'};
+    const b=(c2-a)*x+d;
+    const bs=b>=0?`+ ${b}`:`- ${Math.abs(b)}`; 
+    const ds=d>=0?`+ ${d}`:`- ${Math.abs(d)}`;
+    return {latex:`${a}x ${bs} = ${c2}x ${ds}`, answer:x, type:'number'};
   } else {
     const r1=rnd(-5,5),r2=rnd(-5,5);
     const bk=-(r1+r2),ck=r1*r2;
-    const bs=bk>0?`+ ${bk}x`:bk<0?`− ${Math.abs(bk)}x`:'';
-    const cs=ck>0?`+ ${ck}`:ck<0?`− ${Math.abs(ck)}`:'';
-    return {question:`x² ${bs} ${cs} = 0`,answer:null,type:'quad',roots:[r1,r2]};
+    const bs=bk>0?`+ ${bk}x`:bk<0?`- ${Math.abs(bk)}x`:'';
+    const cs=ck>0?`+ ${ck}`:ck<0?`- ${Math.abs(ck)}`:'';
+    return {latex:`x^2 ${bs} ${cs} = 0`, answer:null, type:'quad', roots:[r1,r2]};
   }
 }
 
 function genAbl(diff) {
   const pools = {
     leicht:[
-      ()=>{const a=rnd(1,6),n=rnd(2,4);return{f:`f(x) = ${a}x^${n}`,df:`f'(x) = ${a*n}x^${n-1}`};},
-      ()=>{const a=rnd(1,8),b=rnd(-6,6);const bs=b>=0?`+ ${b}`:`− ${Math.abs(b)}`;return{f:`f(x) = ${a}x² ${bs}`,df:`f'(x) = ${2*a}x`};},
-      ()=>{const a=rnd(1,6);return{f:`f(x) = ${a}x`,df:`f'(x) = ${a}`};},
+      ()=>({latex:`f(x) = ${rnd(1,6)}x^{${rnd(2,4)}}`}),
+      ()=>{ const a=rnd(1,8),b=rnd(-6,6); return {latex:`f(x) = ${a}x^2 ${b>=0?'+ '+b:'- '+Math.abs(b)}`}; },
+      ()=>({latex:`f(x) = ${rnd(1,6)}x`}),
+      ()=>{ const a=rnd(1,5),b=rnd(-5,5),c=rnd(-8,8); return {latex:`f(x) = ${a}x^2 ${b>=0?'+ '+b+'x':'- '+Math.abs(b)+'x'} ${c>=0?'+ '+c:'- '+Math.abs(c)}`}; },
     ],
     mittel:[
-      ()=>{const a=rnd(1,5),b=rnd(-4,4),c=rnd(-8,8);const bs=b>=0?`+ ${b}x`:`− ${Math.abs(b)}x`;const cs=c>=0?`+ ${c}`:`− ${Math.abs(c)}`;return{f:`f(x) = ${a}x³ ${bs} ${cs}`,df:`f'(x) = ${3*a}x² ${b>=0?'+ '+b:'− '+Math.abs(b)}`};},
-      ()=>{const a=rnd(1,5);return{f:`f(x) = ${a}·sin(x)`,df:`f'(x) = ${a}·cos(x)`};},
-      ()=>{const a=rnd(1,5);return{f:`f(x) = ${a}·eˣ`,df:`f'(x) = ${a}·eˣ`};},
-      ()=>{const a=rnd(1,5);return{f:`f(x) = ${a}·ln(x)`,df:`f'(x) = ${a}/x`};},
+      ()=>{ const a=rnd(1,5),b=rnd(-4,4),c=rnd(-8,8); return {latex:`f(x) = ${a}x^3 ${b>=0?'+ '+b+'x^2':'- '+Math.abs(b)+'x^2'} ${c>=0?'+ '+c+'x':'- '+Math.abs(c)+'x'}`}; },
+      ()=>({latex:`f(x) = ${rnd(1,5)} \\cdot \\sin(x)`}),
+      ()=>({latex:`f(x) = ${rnd(1,5)} \\cdot e^x`}),
+      ()=>({latex:`f(x) = ${rnd(1,5)} \\cdot \\ln(x)`}),
+      ()=>{ const a=rnd(1,4),n=rnd(2,5); return {latex:`f(x) = \\frac{${a}}{x^{${n}}}`}; },
     ],
     schwer:[
-      ()=>{const a=rnd(1,4),b=rnd(1,4);return{f:`f(x) = ${a}·sin(${b}x)`,df:`f'(x) = ${a*b}·cos(${b}x)`};},
-      ()=>{const a=rnd(1,4),b=rnd(1,4);return{f:`f(x) = ${a}x·eˣ`,df:`f'(x) = ${a}eˣ(1 + x)`};},
-      ()=>{const a=rnd(1,5),b=rnd(2,5);return{f:`f(x) = ${a}x^${b}·ln(x)`,df:`f'(x) = ${a}x^${b-1}(${b}·ln(x)+1)`};},
-      ()=>{const a=rnd(1,4),b=rnd(1,4);return{f:`f(x) = (${a}x + ${b})²`,df:`f'(x) = ${2*a}·(${a}x + ${b})`};},
+      ()=>{ const a=rnd(1,4),b=rnd(1,4); return {latex:`f(x) = ${a} \\cdot \\sin(${b}x)`}; },
+      ()=>{ const a=rnd(1,4); return {latex:`f(x) = ${a}x \\cdot e^x`}; },
+      ()=>{ const a=rnd(1,5),b=rnd(2,5); return {latex:`f(x) = ${a}x^{${b}} \\cdot \\ln(x)`}; },
+      ()=>{ const a=rnd(1,4),b=rnd(1,4); return {latex:`f(x) = \\left(${a}x + ${b}\\right)^2`}; },
+      ()=>{ const a=rnd(1,3),b=rnd(1,3); return {latex:`f(x) = \\frac{${a}x + ${b}}{x^2}`}; },
     ]
   };
   return pick(pools[diff]||pools.leicht)();
@@ -839,21 +714,21 @@ function genAbl(diff) {
 function genInt(diff) {
   const pools = {
     leicht:[
-      ()=>{const a=rnd(1,6),n=rnd(1,4);return{f:`f(x) = ${a}x^${n}`};},
-      ()=>{const a=rnd(1,8);return{f:`f(x) = ${a}`};},
-      ()=>{const a=rnd(1,6),b=rnd(-5,5);const bs=b>=0?`+ ${b}`:`− ${Math.abs(b)}`;return{f:`f(x) = ${2*a}x ${bs}`};},
+      ()=>{ const a=rnd(1,6),n=rnd(1,4); return {latex:`f(x) = ${a}x^{${n}}`}; },
+      ()=>({latex:`f(x) = ${rnd(1,8)}`}),
+      ()=>{ const a=rnd(1,6),b=rnd(-5,5); return {latex:`f(x) = ${2*a}x ${b>=0?'+ '+b:'- '+Math.abs(b)}`}; },
     ],
     mittel:[
-      ()=>{const a=rnd(1,5);return{f:`f(x) = ${a}·sin(x)`};},
-      ()=>{const a=rnd(1,5);return{f:`f(x) = ${a}·cos(x)`};},
-      ()=>{const a=rnd(1,5);return{f:`f(x) = ${a}/x`};},
-      ()=>{const a=rnd(1,4);return{f:`f(x) = ${a}·eˣ`};},
+      ()=>({latex:`f(x) = ${rnd(1,5)} \\cdot \\sin(x)`}),
+      ()=>({latex:`f(x) = ${rnd(1,5)} \\cdot \\cos(x)`}),
+      ()=>({latex:`f(x) = \\frac{${rnd(1,5)}}{x}`}),
+      ()=>({latex:`f(x) = ${rnd(1,4)} \\cdot e^x`}),
     ],
     schwer:[
-      ()=>{const a=rnd(1,4),b=rnd(1,4);return{f:`f(x) = ${a}·sin(${b}x)`};},
-      ()=>{const a=rnd(1,4),b=rnd(1,4);return{f:`f(x) = ${a}·e^(${b}x)`};},
-      ()=>{return{f:`f(x) = ln(x)`};},
-      ()=>{const a=rnd(1,4);return{f:`f(x) = ${a}x·eˣ`};},
+      ()=>{ const a=rnd(1,4),b=rnd(1,4); return {latex:`f(x) = ${a} \\cdot \\sin(${b}x)`}; },
+      ()=>{ const a=rnd(1,4),b=rnd(1,4); return {latex:`f(x) = ${a} \\cdot e^{${b}x}`}; },
+      ()=>({latex:`f(x) = \\ln(x)`}),
+      ()=>({latex:`f(x) = x \\cdot e^x`}),
     ]
   };
   return pick(pools[diff]||pools.leicht)();
@@ -863,7 +738,7 @@ function genInt(diff) {
 function startSession() {
   session = {current:0, correct:0, wrong:0, streak:0, startTime:Date.now(),
     total: config.endless ? Infinity : config.rounds,
-    timerInterval: null, answered: false, currentAnswer: null};
+    timerInterval:null, answered:false, currentAnswer:null};
   clearInterval(session.timerInterval);
   session.timerInterval = setInterval(tickTimer, 1000);
   document.getElementById('stop-btn').style.display = config.endless ? 'block' : 'none';
@@ -871,15 +746,11 @@ function startSession() {
   setTimeout(renderTask, 80);
 }
 
-function stopSession() {
-  clearInterval(session.timerInterval);
-  showResults();
-}
+function stopSession() { clearInterval(session.timerInterval); showResults(); }
 
 function tickTimer() {
-  const s = Math.floor((Date.now()-session.startTime)/1000);
-  const m = Math.floor(s/60), sec = s%60;
-  document.getElementById('ex-timer').textContent = `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  const s=Math.floor((Date.now()-session.startTime)/1000);
+  document.getElementById('ex-timer').textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 }
 
 function effDiff() {
@@ -891,106 +762,139 @@ function effDiff() {
 
 function renderTask() {
   session.answered = false;
+  numpadState.fields = {};
+  numpadState.activeField = null;
+
   const diff = effDiff();
   const body = document.getElementById('exercise-body');
   const total = session.total===Infinity ? '∞' : session.total;
   document.getElementById('ex-counter').textContent = `${session.current+1} / ${total}`;
-  const pct = session.total===Infinity ? 0 : session.current/session.total*100;
-  document.getElementById('ex-progress-fill').style.width = pct+'%';
+  document.getElementById('ex-progress-fill').style.width =
+    (session.total===Infinity ? 0 : session.current/session.total*100) + '%';
 
-  const typeNames = {kopfrechnen:'Kopfrechnen',gleichungen:'Gleichungen',ableiten:'Ableiten',integrieren:'Integrieren'};
-  const diffNames = {leicht:'Leicht',mittel:'Mittel',schwer:'Schwer',progressiv:'Progressiv'};
-  let html = `<div class="exercise-type-tag">${typeNames[config.type]} · ${diffNames[diff]}</div>`;
+  const typeNames={kopfrechnen:'Kopfrechnen',gleichungen:'Gleichungen',ableiten:'Ableiten',integrieren:'Integrieren'};
+  const diffNames={leicht:'Leicht',mittel:'Mittel',schwer:'Schwer',progressiv:'Progressiv'};
 
-  const dots = Array.from({length:5},(_,i)=>`<div class="streak-dot${i<session.streak&&session.streak>0?' on':''}"></div>`).join('');
+  body.innerHTML = '';
+
+  // Type tag
+  const tag = document.createElement('div');
+  tag.className = 'exercise-type-tag';
+  tag.textContent = `${typeNames[config.type]} · ${diffNames[diff]}`;
+  body.appendChild(tag);
+
+  const card = document.createElement('div');
+  card.className = 'task-card';
+  card.id = 'task-card';
+
+  const badge = document.createElement('div');
+  badge.className = 'task-diff-badge';
+  badge.textContent = diffNames[diff];
+  card.appendChild(badge);
+
+  const questionEl = document.createElement('div');
+  questionEl.className = 'task-question';
+  card.appendChild(questionEl);
+  body.appendChild(card);
+
+  const answerArea = document.createElement('div');
+  answerArea.className = 'answer-area';
+
+  const feedbackPill = document.createElement('div');
+  feedbackPill.className = 'feedback-pill';
+  feedbackPill.id = 'feedback';
+
+  const dots = Array.from({length:5},(_,i)=>{
+    const d=document.createElement('div');
+    d.className='streak-dot'+(i<session.streak&&session.streak>0?' on':'');
+    return d;
+  });
+  const streakRow = document.createElement('div');
+  streakRow.className='streak-row';
+  streakRow.innerHTML='Streak ';
+  const streakDots=document.createElement('div'); streakDots.className='streak-dots';
+  dots.forEach(d=>streakDots.appendChild(d));
+  streakRow.appendChild(streakDots);
 
   if (config.type==='kopfrechnen') {
-    const t = genKopf(diff); session.currentAnswer=t;
-    html += `<div class="task-card" id="task-card">
-      <div class="task-diff-badge">${diffNames[diff]}</div>
-      <div class="task-question">${t.question}</div>
-    </div>`;
+    const t = genKopf(diff); session.currentAnswer = t;
+    renderMath(t.latex, questionEl, true);
+
+    const answerRow = document.createElement('div');
+    answerRow.className = 'answer-row';
+
     if (t.type==='frac') {
-      html += `<div class="answer-area">
-        <div class="answer-row">
-          <input type="number" class="answer-input" id="ans-n" placeholder="Zähler" autocomplete="off">
-          <span class="fraction-sep">/</span>
-          <input type="number" class="answer-input" id="ans-d" placeholder="Nenner" autocomplete="off">
-        </div>
-        <div class="feedback-pill" id="feedback"></div>
-        <button class="submit-btn" id="submit-btn">Prüfen</button>
-      </div>`;
+      numpadState.activeField = 'n';
+      const dbN = buildDisplayBox('n', 'Zähler', 100);
+      const sep = document.createElement('span'); sep.className='fraction-sep'; sep.textContent='/';
+      const dbD = buildDisplayBox('d', 'Nenner', 100);
+      dbD.classList.remove('active-field');
+      // Click to switch between fields
+      dbN.addEventListener('pointerdown', e => { e.preventDefault(); setActive('n'); });
+      dbD.addEventListener('pointerdown', e => { e.preventDefault(); setActive('d'); });
+      answerRow.append(dbN, sep, dbD);
     } else {
-      html += `<div class="answer-area">
-        <div class="answer-row">
-          <input type="number" class="answer-input" id="ans" placeholder="?" autocomplete="off">
-        </div>
-        <div class="feedback-pill" id="feedback"></div>
-        <button class="submit-btn" id="submit-btn">Prüfen</button>
-      </div>`;
+      numpadState.activeField = 'main';
+      answerRow.appendChild(buildDisplayBox('main', '?', 140));
     }
-    html += `<div class="streak-row">Streak <div class="streak-dots">${dots}</div></div>`;
+
+    answerArea.appendChild(answerRow);
+    answerArea.appendChild(feedbackPill);
+    answerArea.appendChild(buildNumpad(t.type==='frac'?['n','d']:['main']));
+    body.appendChild(answerArea);
+    body.appendChild(streakRow);
 
   } else if (config.type==='gleichungen') {
-    const t = genGl(diff); session.currentAnswer=t;
-    html += `<div class="task-card" id="task-card">
-      <div class="task-diff-badge">${diffNames[diff]}</div>
-      <div class="task-question">${t.question}</div>
-    </div>`;
+    const t = genGl(diff); session.currentAnswer = t;
+    renderMath(t.latex, questionEl, true);
+
+    const answerRow = document.createElement('div');
+    answerRow.className = 'answer-row';
+
     if (t.type==='quad') {
-      html += `<div class="answer-area">
-        <div class="answer-row">
-          <input type="number" class="answer-input" id="ans1" placeholder="x₁" autocomplete="off">
-          <span class="fraction-sep">,</span>
-          <input type="number" class="answer-input" id="ans2" placeholder="x₂" autocomplete="off">
-        </div>
-        <div class="feedback-pill" id="feedback"></div>
-        <button class="submit-btn" id="submit-btn">Prüfen</button>
-      </div>`;
+      numpadState.activeField = 'x1';
+      const label = document.createElement('span'); label.className='x-label'; label.innerHTML='x<sub>1</sub>, x<sub>2</sub> =';
+      const db1 = buildDisplayBox('x1','x₁',100);
+      const sep = document.createElement('span'); sep.className='fraction-sep'; sep.textContent=',';
+      const db2 = buildDisplayBox('x2','x₂',100); db2.classList.remove('active-field');
+      db1.addEventListener('pointerdown', e=>{ e.preventDefault(); setActive('x1'); });
+      db2.addEventListener('pointerdown', e=>{ e.preventDefault(); setActive('x2'); });
+      answerRow.append(label, db1, sep, db2);
     } else {
-      html += `<div class="answer-area">
-        <div class="answer-row">
-          <span style="font-weight:600;color:var(--text-muted);font-size:1.1rem;">x =</span>
-          <input type="number" class="answer-input" id="ans" placeholder="?" autocomplete="off">
-        </div>
-        <div class="feedback-pill" id="feedback"></div>
-        <button class="submit-btn" id="submit-btn">Prüfen</button>
-      </div>`;
+      numpadState.activeField = 'main';
+      const label = document.createElement('span'); label.className='x-label'; label.textContent='x =';
+      answerRow.append(label, buildDisplayBox('main','?',140));
     }
-    html += `<div class="streak-row">Streak <div class="streak-dots">${dots}</div></div>`;
+
+    answerArea.appendChild(answerRow);
+    answerArea.appendChild(feedbackPill);
+    answerArea.appendChild(buildNumpad(t.type==='quad'?['x1','x2']:['main']));
+    body.appendChild(answerArea);
+    body.appendChild(streakRow);
 
   } else if (config.type==='ableiten') {
     const t = genAbl(diff);
-    html += `<div class="task-card" id="task-card">
-      <div class="task-diff-badge">${diffNames[diff]}</div>
-      <div class="task-question" style="font-size:clamp(1.4rem,5vw,2.4rem)">${t.f}</div>
-    </div>
-    <div class="calc-note">Bitte selbst ableiten und mit Taschenrechner prüfen.</div>
-    <div class="answer-area">
-      <button class="next-btn" id="next-btn">Nächste Aufgabe →</button>
-    </div>`;
+    renderMath(t.latex, questionEl, true);
+    questionEl.insertAdjacentHTML('beforeend', `<div style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;font-family:var(--font);font-weight:600;">Ableitung gesucht: f'(x) = ?</div>`);
+    const note = document.createElement('div'); note.className='calc-note';
+    note.textContent = 'Lösung selbst prüfen — kein automatisches Feedback';
+    const nb = document.createElement('button'); nb.className='next-btn'; nb.id='next-btn'; nb.textContent='Nächste Aufgabe →';
+    nb.addEventListener('click', nextTask);
+    answerArea.append(note, nb);
+    body.appendChild(answerArea);
+
   } else {
     const t = genInt(diff);
-    html += `<div class="task-card" id="task-card">
-      <div class="task-diff-badge">${diffNames[diff]}</div>
-      <div class="task-question" style="font-size:clamp(1.4rem,5vw,2.4rem)">∫ ${t.f.replace('f(x) = ','')} dx</div>
-    </div>
-    <div class="calc-note">Bitte selbst integrieren und mit Taschenrechner prüfen.</div>
-    <div class="answer-area">
-      <button class="next-btn" id="next-btn">Nächste Aufgabe →</button>
-    </div>`;
+    // Show integral notation
+    const intLatex = `\\displaystyle\\int ${t.latex.replace('f(x) = ','')} \\, dx`;
+    renderMath(intLatex, questionEl, true);
+    const note = document.createElement('div'); note.className='calc-note';
+    note.textContent = 'Stammfunktion gesucht — Lösung selbst prüfen';
+    const nb = document.createElement('button'); nb.className='next-btn'; nb.id='next-btn'; nb.textContent='Nächste Aufgabe →';
+    nb.addEventListener('click', nextTask);
+    answerArea.append(note, nb);
+    body.appendChild(answerArea);
   }
-
-  body.innerHTML = html;
-
-  const sb = document.getElementById('submit-btn');
-  const nb = document.getElementById('next-btn');
-  if (sb) {
-    sb.addEventListener('click', checkAnswer);
-    body.querySelectorAll('.answer-input').forEach(i => i.addEventListener('keydown', e => { if(e.key==='Enter') checkAnswer(); }));
-    setTimeout(() => { const fi=body.querySelector('.answer-input'); if(fi) fi.focus(); }, 80);
-  }
-  if (nb) nb.addEventListener('click', nextTask);
 }
 
 function checkAnswer() {
@@ -1002,34 +906,36 @@ function checkAnswer() {
   let ok = false;
 
   if (t.type==='frac') {
-    const n=parseInt(document.getElementById('ans-n').value);
-    const d=parseInt(document.getElementById('ans-d').value);
+    const n=parseInt(npGet('n')), d=parseInt(npGet('d'));
     if (!isNaN(n)&&!isNaN(d)&&d!==0) ok = n*t.answer.d===t.answer.n*d;
-    fb.textContent = ok ? `✓ Richtig! ${t.answer.n}/${t.answer.d}` : `✗ Falsch — ${t.answer.n}/${t.answer.d}`;
+    fb.textContent = ok ? `✓ Richtig!` : `✗ Falsch — Lösung: ${t.answer.n}/${t.answer.d}`;
   } else if (t.type==='quad') {
-    const a1=parseFloat(document.getElementById('ans1').value);
-    const a2=parseFloat(document.getElementById('ans2').value);
+    const a1=parseFloat(npGet('x1')), a2=parseFloat(npGet('x2'));
     if (!isNaN(a1)&&!isNaN(a2)) {
       const g=[a1,a2].sort((a,b)=>a-b), e=[...t.roots].sort((a,b)=>a-b);
       ok = Math.abs(g[0]-e[0])<0.01&&Math.abs(g[1]-e[1])<0.01;
     }
     fb.textContent = ok ? `✓ Richtig!` : `✗ Falsch — x₁=${Math.min(...t.roots)}, x₂=${Math.max(...t.roots)}`;
   } else {
-    const ans=parseFloat(document.getElementById('ans').value);
+    const ans=parseFloat(npGet('main'));
     ok = !isNaN(ans)&&Math.abs(ans-t.answer)<0.01;
     fb.textContent = ok ? `✓ Richtig!` : `✗ Falsch — Lösung: ${t.answer}`;
   }
 
-  fb.className = 'feedback-pill visible ' + (ok ? 'correct' : 'wrong');
+  fb.className = 'feedback-pill visible ' + (ok?'correct':'wrong');
   if (ok) { session.correct++; session.streak++; card.classList.add('correct-flash'); }
   else    { session.wrong++;   session.streak=0; card.classList.add('wrong-flash'); }
 
-  const sb = document.getElementById('submit-btn');
-  if (sb) {
-    sb.textContent = 'Weiter →';
-    sb.className = 'next-btn';
-    sb.replaceWith(sb.cloneNode(true));
-    document.querySelector('.next-btn').addEventListener('click', nextTask);
+  // Swap numpad enter button to "Weiter"
+  const numpad = document.getElementById('numpad');
+  if (numpad) {
+    const enterBtn = numpad.querySelector('.np-enter');
+    if (enterBtn) {
+      enterBtn.textContent = 'Weiter →';
+      const newBtn = enterBtn.cloneNode(true);
+      newBtn.addEventListener('pointerdown', e => { e.preventDefault(); nextTask(); });
+      enterBtn.replaceWith(newBtn);
+    }
   }
   setTimeout(() => card.classList.remove('correct-flash','wrong-flash'), 600);
 }
@@ -1049,7 +955,6 @@ function showResults() {
   const tNames={kopfrechnen:'Kopfrechnen',gleichungen:'Gleichungen',ableiten:'Ableiten',integrieren:'Integrieren'};
   const dNames={leicht:'Leicht',mittel:'Mittel',schwer:'Schwer',progressiv:'Progressiv'};
   document.getElementById('result-mode-tag').textContent = `${tNames[config.type]} · ${dNames[config.difficulty]}`;
-
   if (isCalc) {
     document.getElementById('donut-wrap').style.display='none';
     document.getElementById('res-correct').textContent = total;
@@ -1064,21 +969,19 @@ function showResults() {
     document.getElementById('res-wrong').textContent = session.wrong;
     setTimeout(()=>drawDonut(pct), 250);
   }
-  const m=Math.floor(elapsed/60), s=elapsed%60;
+  const m=Math.floor(elapsed/60),s=elapsed%60;
   document.getElementById('res-time').textContent = `${m}:${String(s).padStart(2,'0')}`;
   document.getElementById('res-avg').textContent = total>0 ? `${(elapsed/total).toFixed(1)}s` : '—';
   setTimeout(()=>{
-    document.querySelectorAll('.result-stat').forEach((el,i)=>{
-      setTimeout(()=>el.classList.add('pop'), i*90);
-    });
+    document.querySelectorAll('.result-stat').forEach((el,i)=>setTimeout(()=>el.classList.add('pop'),i*90));
   },300);
 }
 
 function drawDonut(pct) {
-  const cv = document.getElementById('donut-canvas');
-  const ctx = cv.getContext('2d');
+  const cv=document.getElementById('donut-canvas');
+  const ctx=cv.getContext('2d');
   const cx=90,cy=90,r=66,sw=14,start=-Math.PI/2;
-  const targetEnd = start+(pct/100)*2*Math.PI;
+  const targetEnd=start+(pct/100)*2*Math.PI;
   let prog=0;
   const frame=()=>{
     prog=Math.min(prog+0.035,1);
@@ -1086,7 +989,7 @@ function drawDonut(pct) {
     ctx.clearRect(0,0,180,180);
     ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
     ctx.strokeStyle='#2e2e3a'; ctx.lineWidth=sw; ctx.stroke();
-    if (pct>0) {
+    if(pct>0){
       ctx.beginPath(); ctx.arc(cx,cy,r,start,currEnd);
       const g=ctx.createLinearGradient(cx-r,cy,cx+r,cy);
       g.addColorStop(0,'#E8601A'); g.addColorStop(1,'#f0904a');
@@ -1095,13 +998,43 @@ function drawDonut(pct) {
     ctx.font=`800 22px 'Nunito',system-ui`; ctx.fillStyle='#eeeef5';
     ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillText(`${Math.round(pct*prog)}%`,cx,cy);
-    if (prog<1) requestAnimationFrame(frame);
+    if(prog<1) requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
 }
 
-initMenu();
-showScreen('screen-menu');
+// ── KEYBOARD SUPPORT (desktop) ──
+document.addEventListener('keydown', e => {
+  if (!session || session.answered===undefined) return;
+  const af = numpadState.activeField;
+  if (!af) return;
+  if (e.key>='0'&&e.key<='9') { npAppend(af, e.key); }
+  else if (e.key==='-') { npAppend(af,'-'); }
+  else if (e.key==='.') { npAppend(af,'.'); }
+  else if (e.key==='Backspace') { npDelete(af); }
+  else if (e.key==='Enter') {
+    if (!session.answered) checkAnswer(); else nextTask();
+  }
+  else if (e.key==='Tab') {
+    e.preventDefault();
+    // cycle fields
+    const allFields = Object.keys(numpadState.fields).length > 0
+      ? Object.keys(numpadState.fields)
+      : [af];
+    const fieldIds = document.querySelectorAll('[id^="db-"]');
+    const ids = Array.from(fieldIds).map(el=>el.id.replace('db-',''));
+    if (ids.length>1) {
+      const idx = ids.indexOf(af);
+      setActive(ids[(idx+1)%ids.length]);
+    }
+  }
+});
+
+// ── INIT ──
+katexReady(() => {
+  initMenu();
+  showScreen('screen-menu');
+});
 </script>
 </body>
 </html>
